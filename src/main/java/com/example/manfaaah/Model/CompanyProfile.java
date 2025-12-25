@@ -18,12 +18,16 @@ public class CompanyProfile {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @Column(columnDefinition = "varchar(20) not null")
     private String name;
 
+    @Column(columnDefinition = "varchar(20) not null")
     private String industry;
 
+    @Column(columnDefinition = "int not null")
     private Integer team_size;
 
+    @Column(columnDefinition = "TEXT not null")
     private String description;
 
     private LocalDate created_at;
@@ -31,8 +35,11 @@ public class CompanyProfile {
     private boolean is_subscriber;
 
     @OneToOne
+    @MapsId
     private User user;
 
     // category_id
+
+    //skills_id
 
 }

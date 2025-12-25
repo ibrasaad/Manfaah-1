@@ -37,11 +37,13 @@ public class User implements UserDetails {
     @Column(columnDefinition = "varchar(50) not null")
     private String fullName;
 
+    @Column(columnDefinition = "varchar(50) not null")
     private String phone_Number;
 
     private String role;
 
-    @OneToOne(cascade = CascadeType.ALL , mappedBy = "user")
+    @OneToOne(cascade = CascadeType.ALL, mappedBy = "user")
+    @PrimaryKeyJoinColumn
     @JsonIgnore
     private CompanyProfile companyProfile;
 
