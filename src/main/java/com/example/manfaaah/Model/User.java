@@ -25,20 +25,23 @@ public class User implements UserDetails {
 
     private Integer id;
 
-    @Column(columnDefinition = "varchar(50) not null unique")
+    @Column(columnDefinition = "varchar(255) not null unique")
     private String username;
 
     @Column(columnDefinition = "varchar(255) not null")
     private String password;
 
-    @Column(columnDefinition = "varchar(40) not null unique ")
+    @Column(columnDefinition = "varchar(255) not null unique ")
     private String email;
 
-    @Column(columnDefinition = "varchar(50) not null")
+    @Column(columnDefinition = "varchar(255) not null")
     private String fullName;
 
+    @Column(columnDefinition = "varchar(255) not null")
     private String phone_Number;
 
+
+    @Column(columnDefinition = "varchar(255) not null")
     private String role;
 
     @OneToOne(cascade = CascadeType.ALL , mappedBy = "user")
